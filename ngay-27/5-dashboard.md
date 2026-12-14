@@ -28,14 +28,14 @@ Cách làm: [docs/07](../docs/07-tram-5-cong-va-dashboard.md). **Chỉ tô màu 
 5. NẾU G1 > 8,5%/tháng TRONG 2 tháng liên tiếp VÀ số khách trả tiền đầu tháng ≥ 100 người THÌ gọi 20 khách vừa huỷ trong tuần đầu tháng, bật tuỳ chọn tạm hoãn gói 1 tháng và ưu tiên sửa 2 lỗi bị phàn nàn nhiều nhất KHÔNG THÌ không tăng quảng cáo kéo khách mới để che số khách rời đi hay phát mã giảm giá 50% vô điều kiện.
 
 - GUARDRAIL: Khi tối ưu giảm chi phí AI (O2 ≤ 29.000đ/tháng) bằng mô hình nhẹ hơn hoặc siết giới hạn, tỷ lệ giữ chân tuần 2 (L2) không được giảm dưới 22% và kích hoạt tuần đầu (L1) không được giảm dưới 25%; vượt thì phải hoàn tác ngay.
-- LUẬT CHẠY ĐẦU TIÊN: Luật 2 (⏹) sẽ chạy đầu tiên — hiện tại chưa có luật nào đủ trọn vẹn cửa sổ kích hoạt (L1 = 34% và L2 Đợt 3 = 33% mới ở mức VÀNG, còn O2/O3/G1 đang XÁM), nhưng giữ chân Đợt 3 sau chiến dịch quảng cáo lớn đã lao dốc không phanh xuống 20% ở W4 và 13% ở W6 (dưới ngưỡng đỏ 22%) trong khi G2 đã ĐỎ ở 34,5% do 9.000 người miễn phí đốt 22,5 triệu tiền AI/tháng.
+- LUẬT CHẠY ĐẦU TIÊN: Luật 2 (⏹) sẽ chạy đầu tiên ngay khi xác minh đủ cỡ mẫu — hiện chưa kích hoạt ngay vì W2 Đợt 3 mới ở mức 33% (VÀNG, dù W4–W6 đã rơi xuống 20%, 16%, 13% dưới ngưỡng đỏ 22%) và Khối 2 chưa tách rõ số người đã kích hoạt riêng của Đợt 3 (chỉ có tổng 4.080 người toàn tháng); cần xuất ngay cỡ mẫu Đợt 3 từ app event log để xác nhận điều kiện VÀ ≥ 100 người/đợt trước khi chạy Luật 2 ⏹ thay vì suy luận.
 
 ## Cổng 90 ngày
 
 | Cổng | Chỉ số | Ngưỡng | Bằng chứng | Nếu trượt |
 |---|---|---|---|---|
 | Ngày 30 | L1 · Kích hoạt tuần đầu (W1 Activation) | ≥ 40% | Báo cáo phễu sự kiện tuần 4 từ app event log và biên bản phỏng vấn 15 người chưa kích hoạt | FIX: rút gọn bước đăng ký và đưa nút ghi âm 1 chạm lên màn hình đầu, đo lại ở tuần 6 |
-| Ngày 60 | L2 · Tỷ lệ giữ chân tuần 2 | ≥ 35% | Bảng cohort giữ chân W0–W4 từ cơ sở dữ liệu sản phẩm và báo cáo chi tiêu quảng cáo đã lọc kênh | PIVOT: thu hẹp tệp khách hàng từ cá nhân đại trà sang nhóm quản lý dự án và sales họp ≥ 5 buổi/tuần |
+| Ngày 60 | L2 · Tỷ lệ giữ chân tuần 2 | ≥ 35% | Bảng cohort giữ chân W0–W4 kèm cột cỡ mẫu từng đợt từ CSDL sản phẩm, log lọc kênh quảng cáo và biên bản phỏng vấn 20 khách trả tiền còn hoạt động qua tuần 4 | PIVOT: thu hẹp tệp mục tiêu sang nhóm quản lý dự án và sales họp ≥ 5 buổi/tuần, với giả thuyết kiểm chứng nhóm mới phải đạt W2 giữ chân ≥ 35% trên ít nhất 100 người đã kích hoạt trong 30 ngày thử nghiệm |
 | Ngày 90 | G2 · Tỷ suất lãi gộp sau chi phí AI | ≥ 65% | Báo cáo đối soát doanh thu cổng thanh toán và hoá đơn API STT + LLM tháng 3 | KILL: dừng mô hình freemium B2C đại trà, đóng quảng cáo và chuyển sang bán gói B2B theo nhóm |
 
 - KILL CRITERIA: Đến ngày 14/03/2027 (ngày 90), nếu tỷ suất lãi gộp sau chi phí AI (G2) vẫn dưới 55% hoặc tỷ lệ rời bỏ gói trả tiền hằng tháng (G1) vượt 8,5% trong 2 tháng liên tiếp dù đã siết gói miễn phí và tách nhóm dùng nặng, thì dừng toàn bộ quảng cáo B2C và đóng mô hình bán lẻ cá nhân.
@@ -47,3 +47,4 @@ Cách làm: [docs/07](../docs/07-tram-5-cong-va-dashboard.md). **Chỉ tô màu 
 | O2 · Chi phí AI trung bình mỗi người trả tiền | Gắn nhãn user_id trả tiền và miễn phí vào log gọi API STT + LLM để tách hoá đơn tuần | 21/12/2026 |
 | O3 · Chi phí tìm một khách trả tiền mới (Paid CAC) | Gắn tham số UTM xuyên suốt từ quảng cáo Meta/Google tới sự kiện thanh toán lần đầu | 28/12/2026 |
 | G1 · Tỷ lệ rời bỏ gói trả tiền hằng tháng | Chờ kết thúc chu kỳ gia hạn tháng thứ 2 của 610 khách trả tiền đầu tiên trên cổng thanh toán | 14/01/2027 |
+| Cỡ mẫu người đã kích hoạt riêng của Đợt 3 (điều kiện VÀ của Luật 2) | Xuất số lượng tài khoản đã kích hoạt theo từng đợt đăng ký từ app event log để xác minh ≥ 100 người/đợt trước khi kích hoạt Luật 2 | 16/12/2026 |
