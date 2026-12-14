@@ -112,8 +112,6 @@ Giờ tính từ lúc bắt đầu buổi. Giảng viên có thể xê dịch t�
 
 ## 2. Trả lời sếp (3 dòng)
 
-<!-- Viết ở Trạm 5, sau khi đã tô màu dashboard. Mỗi dòng một câu, có số. -->
-
-- Đèn bật trước: <!-- Điền: id và tên chỉ số, đang bao nhiêu, màu gì (XANH / VÀNG / ĐỎ / XÁM) -->
-- Luật chạy đầu tiên: <!-- Điền: "Luật N", vì số nào trong Khối 2 vượt ngưỡng nào -->
-- Tôi sẽ KHÔNG: <!-- Điền: việc bạn sẽ không làm dù đèn đỏ (vế KHÔNG THÌ của luật đó) -->
+- Đèn bật trước: L1 (Tỷ lệ kích hoạt tuần đầu), đang ở mức 34% (4.080/12.000 người đăng ký mới), màu VÀNG.
+- Luật chạy đầu tiên: Luật 2 (⏹), vì giữ chân Đợt 3 sau chiến dịch quảng cáo lớn đã tụt còn 33% ở W2 và rơi sâu xuống 20% ở W4, 13% ở W6 (dưới ngưỡng đỏ 22%) trong khi lãi gộp G2 đã ĐỎ ở 34,5% do 9.000 người miễn phí đốt 22,5 triệu tiền AI/tháng.
+- Tôi sẽ KHÔNG: Không tung chương trình giảm giá sớm để giữ chân, không đổ thêm tiền quảng cáo kéo khách mới và không spam thông báo đẩy hằng ngày trái nhịp họp hằng tuần của khách.
