@@ -4,28 +4,27 @@ Cách làm: [docs/03](../docs/03-tram-1-mo-hinh.md). Trả lời theo **thực t
 
 ## Ba câu hỏi
 
-- Ai trả tiền: <!-- TODO: ai ký séc, ai bấm thanh toán HÔM NAY? Một cá nhân, một doanh nghiệp, hay một đối tác chia doanh thu? -->
-- Ai dùng: <!-- TODO: ai mở sản phẩm hằng ngày, hằng tuần? Có phải cùng người trả tiền không? -->
-- Chạm người dùng cuối: <!-- TODO: có bên trung gian không? Có thì bạn chạm người dùng cuối qua bề mặt cụ thể nào (app, cuộc gọi, dữ liệu, thương hiệu)? Không có trung gian thì ghi "Không có trung gian" và vì sao -->
+- Ai trả tiền: Khách hàng cá nhân tự tải app và tự bấm thanh toán gói tháng 99.000đ bằng thẻ hoặc ví điện tử.
+- Ai dùng: Chính khách hàng cá nhân đó mở app ghi âm và xuất biên bản cuộc họp hằng tuần; người trả tiền và người dùng là cùng một người.
+- Chạm người dùng cuối: Không có trung gian vì Keeply bán trực tiếp cho người dùng cuối qua app và cổng thanh toán riêng, nắm trực tiếp toàn bộ dữ liệu sử dụng và thương hiệu trước mặt khách hàng.
 
 ## Câu chốt loại
 
-- Loại: <!-- TODO: chọn MỘT: B2C / B2B / B2B2C -->
-- Câu chốt: <!-- TODO: một câu có "vì". Mẫu: "Chúng tôi là B2B2C vì tiền đến từ [X], người dùng thật là khách của [X], và chúng tôi chạm được họ qua [bề mặt cụ thể]." -->
+- Loại: B2C
+- Câu chốt: Chúng tôi là B2C vì tiền đến trực tiếp từ từng khách hàng cá nhân tự trả gói 99.000đ/tháng, người dùng hằng tuần chính là người trả tiền, và không có bên trung gian nên chúng tôi chạm trực tiếp người dùng cuối qua app Keeply.
 
 ## Bộ chỉ số của mô hình: đo được hay chưa
 
-Chép **mọi** chỉ số trong slide "Bộ chỉ số B2C / B2B / B2B2C" của deck Day 27 (trên LMS), đúng bộ của loại bạn vừa chốt. Thêm dòng nếu cần. Cột "Trạng thái" chỉ dùng một trong ba cụm:
-
-- `Đo được hôm nay`: cột 3 ghi số nằm ở đâu (bảng nào, báo cáo nào, Khối 1 hay Khối 2);
-- `Chưa đo được, làm được trong 2 tuần`: cột 3 ghi cần gì;
-- `Chưa biết cách đo`: cột 3 ghi vì sao. Ô này ghi thật, không giấu.
-
 | Chỉ số | Trạng thái | Số nằm ở đâu / cần gì để đo |
 |---|---|---|
-| <!-- TODO: tên chỉ số trong deck --> | <!-- TODO --> | <!-- TODO --> |
-| | | |
-| | | |
-| | | |
-| | | |
-| | | |
+| Tỷ lệ kích hoạt tuần đầu (W1 Activation) | Đo được hôm nay | Bảng sự kiện ứng dụng (app event log: sự kiện đăng ký và xuất biên bản ≥ 5 phút trong 7 ngày) |
+| Tỷ lệ giữ chân tuần 2 (W2 Retention) | Đo được hôm nay | Bảng sự kiện ứng dụng phân theo cohort tuần đăng ký (quay lại xuất biên bản ở ngày 8–14) |
+| Tỷ lệ chuyển đổi Miễn phí → Trả tiền (Free-to-Paid) | Đo được hôm nay | Đối chiếu bảng tài khoản miễn phí với cổng thanh toán (Stripe / App Store / Google Play) |
+| Chi phí AI trung bình mỗi người trả tiền | Đo được hôm nay | Khối 1 (28.000đ/tháng) và đối chiếu hoá đơn API STT + LLM theo nhóm tài khoản trả tiền |
+| Chi phí AI nhóm Top 10% dùng nặng | Đo được hôm nay | Khối 1 (85.000đ/tháng) và log gọi API phân theo từng user_id |
+| Chi phí AI mỗi người dùng miễn phí | Đo được hôm nay | Khối 1 (2.500đ/tháng) và log gọi API của nhóm tài khoản gói miễn phí |
+| Chi phí tìm khách trả tiền mới (Paid CAC) | Đo được hôm nay | Khối 1 (420.000đ) và báo cáo chi tiêu quảng cáo chia số khách trả tiền mới |
+| Tỷ lệ rời bỏ gói trả tiền hằng tháng (Monthly Paid Churn) | Đo được hôm nay | Báo cáo gia hạn hằng tháng từ cổng thanh toán |
+| Tỷ suất lãi gộp sau chi phí AI (Gross Margin) | Đo được hôm nay | Bảng doanh thu cổng thanh toán trừ tổng hoá đơn API AI (cả trả tiền và miễn phí) |
+| Tỷ lệ rời bỏ tự nguyện vs lỗi thẻ (Voluntary vs Involuntary Churn) | Chưa đo được, làm được trong 2 tuần | Cần tách mã lý do huỷ gói và gắn webhook phân biệt lỗi thẻ hết hạn với khách chủ động huỷ |
+| LTV thực đo theo từng kênh quảng cáo (Channel LTV) | Chưa biết cách đo | App mới chạy tháng đầu chưa đủ 6–12 chu kỳ gia hạn thực tế và chưa gắn mã định danh nguồn quảng cáo xuyên suốt từ lần cài đặt tới kỳ gia hạn tháng sau |
